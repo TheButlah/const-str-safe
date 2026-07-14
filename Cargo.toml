@@ -1,6 +1,6 @@
 [package]
 name = "const-str-safe"
-version = "0.0.0"
+version = "0.0.1"
 license = "MIT-0 OR Apache-2.0"
 repository = "https://github.com/TheButlah/const-str-safe"
 description = "Safe compile-time string utilities with 0 dependencies"

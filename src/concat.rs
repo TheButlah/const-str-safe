@@ -1,4 +1,4 @@
-/// Concatenates const strings. Unlike [`std::concat!()`], arguments can be full
+/// Concatenates strings. Unlike [`std::concat!()`], arguments can be full
 /// expressions rather than only string literals.
 #[macro_export]
 macro_rules! const_concat {
@@ -8,9 +8,7 @@ macro_rules! const_concat {
     };
     // Base case
     ($a:expr, $b:expr $(,)?) => {
-        // outer const block forces evaluation at compile time, even when assigned
-        // to a regular variable.
-        const {
+        {
             let Ok(s) = ::core::str::from_utf8(
                 // using const block prevents dangling reference
                 &const { $crate::concat::concat_strs::<{$a.len() + $b.len()}>($a, $b, [0; _]) },
