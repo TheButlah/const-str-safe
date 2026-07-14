@@ -1,9 +1,12 @@
 # const-str-safe
 
-Compile-time string utilities in `#[forbid(unsafe_code)]` Rust with zero dependencies.
+Compile-time string utilities in `#![no_std]` and `#![forbid(unsafe_code)]` Rust with
+zero dependencies.
 
 Current list of functionality:
 * `const_concat!()` - concatenate strings at compile time.
+* `ascii_uppercase!()` - convert string slice to ascii uppercase at compile time.
+* `ascii_lowercase!()` - like `ascii_uppercase!()`, but lowercase.
 
 ## License
 

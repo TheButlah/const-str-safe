@@ -1,4 +1,4 @@
-/// Concatenates strings. Unlike [`std::concat!()`], arguments can be full
+/// Concatenates strings. Unlike [`core::concat!()`], arguments can be full
 /// expressions rather than only string literals.
 #[macro_export]
 macro_rules! const_concat {
@@ -8,7 +8,7 @@ macro_rules! const_concat {
     };
     // Base case
     ($a:expr, $b:expr $(,)?) => {
-        {
+        const {
             let Ok(s) = ::core::str::from_utf8(
                 // using const block prevents dangling reference
                 &const { $crate::concat::concat_strs::<{$a.len() + $b.len()}>($a, $b, [0; _]) },
@@ -24,25 +24,14 @@ macro_rules! const_concat {
 pub const fn concat_strs<const BUF_SIZE: usize>(
     a: &'static str,
     b: &'static str,
-    buf: [u8; BUF_SIZE],
+    mut buf: [u8; BUF_SIZE],
 ) -> [u8; BUF_SIZE] {
     assert!(a.len() + b.len() == BUF_SIZE);
-    let buf = copy_slice(a.as_bytes(), buf, 0);
-    copy_slice(b.as_bytes(), buf, a.len())
-}
+    let (a_region, b_region) = buf.split_at_mut(a.len());
+    a_region.copy_from_slice(a.as_bytes());
+    b_region.copy_from_slice(b.as_bytes());
 
-#[doc(hidden)]
-pub const fn copy_slice<const BUF_SIZE: usize>(
-    from: &[u8],
-    mut to: [u8; BUF_SIZE],
-    offset: usize,
-) -> [u8; BUF_SIZE] {
-    let mut index = 0;
-    while index < from.len() {
-        to[offset + index] = from[index];
-        index += 1;
-    }
-    to
+    buf
 }
 
 #[cfg(test)]
